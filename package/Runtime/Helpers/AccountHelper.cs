@@ -116,7 +116,8 @@ namespace TinyNakama.Helpers
         public Account account = null;
         public AccountHelper(NakamaClient client) : base(client) { }
 
-        public async Task<AuthenticationResult> AuthenticateCustom(string id,
+        public async Task<AuthenticationResult> AuthenticateCustom(
+            string id,
             string device = null,
             string displayName = null,
             string avatarUrl = null,
@@ -126,7 +127,9 @@ namespace TinyNakama.Helpers
             string firstVersion = null,
             string latestVersion = null,
             string langTag = null,
-            string oldId = null)
+            string oldId = null,
+            string appName = null
+            )
         {
             var payload = new CustomAuthenticationRequest
             {
@@ -142,7 +145,8 @@ namespace TinyNakama.Helpers
                     firstVersion = firstVersion,
                     latestVersion = latestVersion,
                     langTag = langTag,
-                    oldId = oldId
+                    oldId = oldId,
+                    appName = appName,
                 }
             };
 

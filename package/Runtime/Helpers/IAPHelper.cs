@@ -59,7 +59,7 @@ namespace TinyNakama.Helpers
             {
                 Debug.Log($"call purchaseverfy > {payloadJson}");
                 var response = await client.RpcAsync("purchase_verify", payloadJson);
-                Debug.Log($"purchase verification success {productId}");
+                Debug.Log($"purchase verification api received for id: {productId}.");
                 return Parse(response, productId, transactionId);
             }
             catch (NakamaException e)
