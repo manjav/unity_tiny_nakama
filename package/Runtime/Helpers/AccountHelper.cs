@@ -19,7 +19,7 @@ namespace TinyNakama.Helpers
     [Serializable]
     public sealed class AuthenticationVars
     {
-        public string oldId, device, displayName, avatarUrl, location, timezone, store, firstVersion, latestVersion, langTag;
+        public string device, displayName, avatarUrl, location, timezone, store, firstVersion, latestVersion, langTag, oldId, appName;
     }
 
     [Serializable]
