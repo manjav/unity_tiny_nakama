@@ -124,9 +124,16 @@ namespace TinyNakama.Helpers
         string oldId = null,
         string appName = null
         **/
-        public async Task<AuthenticationResult> AuthenticateCustom(string id, Dictionary<string, object> args)
+        public async Task<AuthenticationResult> AuthenticateCustom(string id, Dictionary<string, object> args = null)
         {
-            var payload = new CustomAuthenticationRequest { id = id, vars = args };
+            // Nakama vars are string fields and reject null. NullValueHandling skips null object fields only, not dictionary entries, so drop null entries here.
+            var vars = args == null ? null : new Dictionary<string, object>(args);
+            if (vars != null)
+            {
+                foreach (var key in new List<string>(vars.Keys))
+                    if (vars[key] == null) vars.Remove(key);
+            }
+            var payload = new CustomAuthenticationRequest { id = id, vars = vars };
             var json = JsonConvert.SerializeObject(payload, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore });
             var response = await client.SendAsync(UnityWebRequest.kHttpVerbPOST, "/v2/account/authenticate/custom?create=true", json);
             var result = NakamaClient.Deserialize<AuthenticationResult>(response, "custom authentication", true);
