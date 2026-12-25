@@ -124,7 +124,7 @@ namespace TinyNakama.Helpers
         string oldId = null,
         string appName = null
         **/
-        public async Task<AuthenticationResult> AuthenticateCustom(Dictionary<string, object> args)
+        public async Task<AuthenticationResult> AuthenticateCustom(string id, Dictionary<string, object> args)
         {
             var payload = new CustomAuthenticationRequest { id = id, vars = args };
             var json = JsonConvert.SerializeObject(payload, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore });
