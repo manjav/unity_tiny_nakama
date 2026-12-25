@@ -13,13 +13,7 @@ namespace TinyNakama.Helpers
     public sealed class CustomAuthenticationRequest
     {
         public string id;
-        public AuthenticationVars vars;
-    }
-
-    [Serializable]
-    public sealed class AuthenticationVars
-    {
-        public string device, displayName, avatarUrl, location, timezone, store, firstVersion, latestVersion, langTag, oldId, appName;
+        public Dictionary<string, object> vars;
     }
 
     [Serializable]
@@ -116,40 +110,23 @@ namespace TinyNakama.Helpers
         public Account account = null;
         public AccountHelper(NakamaClient client) : base(client) { }
 
-        public async Task<AuthenticationResult> AuthenticateCustom(
-            string id,
-            string device = null,
-            string displayName = null,
-            string avatarUrl = null,
-            string location = null,
-            string timezone = null,
-            string store = null,
-            string firstVersion = null,
-            string latestVersion = null,
-            string langTag = null,
-            string oldId = null,
-            string appName = null
-            )
+        /**
+        string id,
+        string device = null,
+        string displayName = null,
+        string avatarUrl = null,
+        string location = null,
+        string timezone = null,
+        string store = null,
+        string firstVersion = null,
+        string latestVersion = null,
+        string langTag = null,
+        string oldId = null,
+        string appName = null
+        **/
+        public async Task<AuthenticationResult> AuthenticateCustom(Dictionary<string, object> args)
         {
-            var payload = new CustomAuthenticationRequest
-            {
-                id = id,
-                vars = new AuthenticationVars
-                {
-                    device = device,
-                    displayName = displayName,
-                    avatarUrl = avatarUrl,
-                    location = location,
-                    timezone = timezone,
-                    store = store,
-                    firstVersion = firstVersion,
-                    latestVersion = latestVersion,
-                    langTag = langTag,
-                    oldId = oldId,
-                    appName = appName,
-                }
-            };
-
+            var payload = new CustomAuthenticationRequest { id = id, vars = args };
             var json = JsonConvert.SerializeObject(payload, new JsonSerializerSettings { NullValueHandling = NullValueHandling.Ignore });
             var response = await client.SendAsync(UnityWebRequest.kHttpVerbPOST, "/v2/account/authenticate/custom?create=true", json);
             var result = NakamaClient.Deserialize<AuthenticationResult>(response, "custom authentication", true);
